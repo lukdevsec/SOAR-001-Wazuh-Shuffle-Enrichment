@@ -108,4 +108,24 @@ for i in {1..8}; do logger -t sshd -p auth.info "Failed password for invalid use
 ![Shuffle Workflow](screenshots/01-shuffle-workflow.png)
 
 ### 2. Playbook Execution & VirusTotal Enrichment (`200 OK`)
-![Shuffle Execution](screenshots/02-execution-details
+![Shuffle Execution](screenshots/02-execution-details.png)
+
+### 3. Enriched SOC Alert Delivered to Discord
+![Discord Alert](screenshots/03-discord-alert.png)
+
+### 4. False-Positive Suppression (`8.8.8.8` Dropped)
+![False Positive Drop](screenshots/04-false-positive-drop.png)
+
+---
+
+## 🔧 Troubleshooting & Engineering Notes
+* **Resource Optimization (8 GB RAM Lab):** Tuned OpenSearch JVM heap (`OPENSEARCH_JAVA_OPTS="-Xms1024m -Xmx1024m"`) and set `SHUFFLE_APP_REPLICAS=1` to run the combined Wazuh + Shuffle stack reliably on a single virtual machine.
+* **HTTP Client Resilience:** Configured explicit connection timeouts (`Timeout: 10`) on cloned HTTP POST actions to avoid Python `requests` zero-timeout exceptions.
+* **Payload Schema Mapping:** Adjusted JSON path extraction from `$exec.data.srcip` to `$exec.all_fields.data.srcip` to match Wazuh's `custom-shuffle` integration wrapper.
+
+---
+
+## 🎯 Key Takeaways
+* Integrated **Wazuh SIEM** with **Shuffle SOAR** to automate Tier-1 alert triage and IOC enrichment.
+* Built resilient REST API integrations (`GET` / `POST`) using native HTTP nodes and dynamic JSON parsing.
+* Applied **Alert Tuning** principles to eliminate single-vendor Threat Intelligence false positives before analyst escalation.
