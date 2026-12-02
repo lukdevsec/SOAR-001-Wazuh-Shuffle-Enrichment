@@ -113,9 +113,6 @@ for i in {1..8}; do logger -t sshd -p auth.info "Failed password for invalid use
 ### 3. Enriched SOC Alert Delivered to Discord
 ![Discord Alert](screenshots/03-discord-alert.png)
 
-### 4. False-Positive Suppression (`8.8.8.8` Dropped)
-![False Positive Drop](screenshots/04-false-positive-drop.png)
-
 ---
 
 ## 🔧 Troubleshooting & Engineering Notes
